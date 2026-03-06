@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clique para Carregar meu Amor ❤️</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 { font-size: 1.5rem; text-align: center; margin-bottom: 20px; color: #ff4d6d; }
+
+        #heart-btn {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.1s;
+            user-select: none;
+        }
+
+        #heart-btn:active { transform: scale(1.2); }
+
+        .progress-container {
+            width: 80%;
+            max-width: 300px;
+            height: 30px;
+            background-color: #333;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid #ff4d6d;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff4d6d, #ff8fa3);
+            border-radius: 13px;
+            transition: width 0.2s;
+        }
+
+        #percentage { margin-top: 10px; font-weight: bold; }
+
+        /* Estilo do Cupom (Escondido no início) */
+        #coupon {
+            display: none;
+            background: #fff;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px dashed #ff4d6d;
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .coupon-title { font-weight: bold; font-size: 1.2rem; color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="game-zone">
+        <h1>Clique no coração para carregar meu amor por você!</h1>
+        <div id="heart-btn">❤️</div>
+        
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <div id="percentage">0%</div>
+    </div>
+
+    <div id="coupon">
+        <p class="coupon-title">🎫 VALE-PRESENTE EXCLUSIVO</p>
+        <p>Este cupom dá direito a:</p>
+        <h2 id="premio">UM JANTAR ROMÂNTICO + MASSAGEM</h2>
+        <p><small>Válido para todo o sempre. ❤️</small></p>
+        <button onclick="location.reload()" style="margin-top:10px; cursor:pointer;">Reiniciar</button>
+    </div>
+
+    <script>
+        let loveLevel = 0;
+        const heartBtn = document.getElementById('heart-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const percentageText = document.getElementById('percentage');
+        const gameZone = document.getElementById('game-zone');
+        const coupon = document.getElementById('coupon');
+
+        heartBtn.addEventListener('click', () => {
+            if (loveLevel < 100) {
+                loveLevel += 5; // A cada clique aumenta 5%
+                progressBar.style.width = loveLevel + '%';
+                percentageText.innerText = loveLevel + '%';
+
+                if (loveLevel >= 100) {
+                    setTimeout(() => {
+                        gameZone.style.display = 'none';
+                        coupon.style.display = 'block';
+                    }, 500);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
